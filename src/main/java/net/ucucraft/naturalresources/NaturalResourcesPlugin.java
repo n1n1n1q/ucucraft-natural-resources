@@ -25,6 +25,8 @@ public final class NaturalResourcesPlugin extends JavaPlugin {
             return;
         }
         getServer().getPluginManager().registerEvents(new GrowthListener(() -> rules), this);
+        getServer().getServicesManager().register(net.ucucraft.naturalresources.api.ClimateMap.class,
+            new RasterClimateMap(() -> rules), this, org.bukkit.plugin.ServicePriority.Normal);
     }
 
     private void reload() throws IOException {

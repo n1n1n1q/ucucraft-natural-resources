@@ -48,6 +48,10 @@ Oak is native only to Westwood and blocked outside the boreal to temperate belts
 | `/nres here` | `naturalresources.here` (everyone) | Region, belt, and which plants grow well or slowly here |
 | `/nres reload` | `naturalresources.admin` (op) | Reload `config.yml` |
 
+## API for other plugins
+
+The plugin registers `net.ucucraft.naturalresources.api.ClimateMap` with Bukkit's services manager. `column(world, x, z)` returns the region key (null on open sea), the climate belt and the surface height from the raster, or null outside the governed world or the map. UCUCraft Weather reads regions, belts and coastlines from it.
+
 ## How growth is enforced
 
 - **Random ticks** (`BlockGrowEvent`, `BlockSpreadEvent`): the plant is found from the block grown into, then the source block. Covers crops, stems and their fruit, sugar cane, cactus, cocoa, berries, bamboo, kelp, cave vines and mushroom spread. Kindred spots let `kindred-speed` of ticks through.

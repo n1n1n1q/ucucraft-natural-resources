@@ -4,6 +4,7 @@ Paper plugin (Paper 26.4, Java 25) that enforces region-native plant growth. The
 
 - `tools/BakeRaster.java` and `tools/bake.sh` turn a worldgen jar into `src/main/resources/sundered-sea/<preset>.raster`. Rebake when the deployed world is regenerated with a worldgen version that moves regions or climate. The committed raster is 0.9.6, third_mega.
 - `Rules` holds the verdict logic. It is keyed by block name so tests run without a Paper server. `GrowthListener` maps Paper events onto it.
+- `api/ClimateMap` is a public service read by UCUCraft Weather. Keep its signature stable, or change both plugins together.
 - Build and test with `sh gradlew build`. Gradle 9.6.1 runs on JDK 25. The Minecraft launcher's `java-runtime-epsilon` is a full JDK 25 if no other is installed.
 - The README lists the event behaviors that are still unverified in game. Test on a scratch Paper server with its own port and a fresh world, never on the running servers.
 
