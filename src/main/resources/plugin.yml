@@ -1,0 +1,20 @@
+name: UcucraftNaturalResources
+main: net.ucucraft.naturalresources.NaturalResourcesPlugin
+version: '${version}'
+api-version: '26.4'
+author: Ucucraft
+description: Region-native plant growth for the Sundered Sea map.
+
+commands:
+  naturalresources:
+    description: Show what grows here, or reload the configuration.
+    usage: /naturalresources <here|reload>
+    aliases: [nres]
+
+permissions:
+  naturalresources.here:
+    description: Shows the region, climate belt and plant growth at your position.
+    default: true
+  naturalresources.admin:
+    description: Reloads the configuration.
+    default: op

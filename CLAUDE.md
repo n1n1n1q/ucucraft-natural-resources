@@ -1,5 +1,10 @@
 # UCUCraft Natural Resources agent guide
 
-This repository starts with the agreed design. Read the map handoff before choosing a runtime or implementing growth listeners. Map owns terrain, climate and the source resource table. This project owns future growth enforcement.
+Paper plugin (Paper 26.4, Java 25) that enforces region-native plant growth. The map repo owns terrain, climate and the source resource table (`tools/overview/ResourceMap.java`, `LIVING`). This repo owns enforcement and `config.yml`, which mirrors the handoff tables. Change the three together.
+
+- `tools/BakeRaster.java` and `tools/bake.sh` turn a worldgen jar into `src/main/resources/sundered-sea/<preset>.raster`. Rebake when the deployed world is regenerated with a worldgen version that moves regions or climate. The committed raster is 0.9.6, third_mega.
+- `Rules` holds the verdict logic. It is keyed by block name so tests run without a Paper server. `GrowthListener` maps Paper events onto it.
+- Build and test with `sh gradlew build`. Gradle 9.6.1 runs on JDK 25. The Minecraft launcher's `java-runtime-epsilon` is a full JDK 25 if no other is installed.
+- The README lists the event behaviors that are still unverified in game. Test on a scratch Paper server with its own port and a fresh world, never on the running servers.
 
 [Living resources handoff](https://github.com/n1n1n1q/ucucraft-map/blob/main/LIVING_RESOURCES_HANDOFF.md) · [Workspace map](https://github.com/n1n1n1q/ucucraft-map/blob/main/WORKSPACE_MAP.md)
