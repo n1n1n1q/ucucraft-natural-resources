@@ -20,7 +20,7 @@ The plugin does not call the worldgen at runtime. It reads `src/main/resources/s
 ## Build
 
 ```sh
-sh gradlew build   # needs a JDK 25; output build/libs/UcucraftNaturalResources-<version>.jar
+sh gradlew build   # needs a JDK 25; output build/libs/ucucraft-natural-resources-<version>.jar
 ```
 
 The tests check the handoff's known point (Heartland centre at X 312, Z −299 is Heartland, temperate) and native, kindred, blocked and beyond-map verdicts against the baked raster.
@@ -33,7 +33,7 @@ Rebake whenever the world is regenerated with a worldgen version that moves regi
 JAVA=<java 25> tools/bake.sh <sundered-sea-26.4-X.jar> <a Fabric server dir with libraries/> [preset]
 ```
 
-The bake calls the worldgen's own `MapLayout`, `TerrainMap` and `MapClimate` (heat from the authored height, as the biome layout uses), so it matches what generated the world. It prints each region's land share by belt; compare that with the handoff's table. It takes about 5 seconds. `/nres reload` keeps an already loaded raster. Restart the server after a rebake.
+The bake calls the worldgen's own `MapLayout`, `TerrainMap` and `MapClimate` (heat from the authored height, as the biome layout uses), so it matches what generated the world. It prints each region's land share by belt; compare that with the handoff's table. It takes about 5 seconds. `/growth reload` keeps an already loaded raster. Restart the server after a rebake.
 
 ## Configuration
 
@@ -43,10 +43,22 @@ Oak is native only to Westwood and blocked outside the boreal to temperate belts
 
 ## Commands
 
-| Command | Permission | Effect |
+| Command | Who | Effect |
 |---|---|---|
-| `/nres here` | `naturalresources.here` (everyone) | Region, belt, and which plants grow well or slowly here |
-| `/nres reload` | `naturalresources.admin` (op) | Reload `config.yml` |
+| `/growth` or `/growth here` | everyone | Region, belt, and which plants grow well or slowly here |
+| `/growth help` | everyone | List the commands |
+| `/growth reload` | admin | Reload `config.yml` and the language file |
+
+## Permissions
+
+| Permission | Default | Grants |
+|---|---|---|
+| `ucucraft.naturalresources.use` | true | `/growth` and `/growth here` |
+| `ucucraft.naturalresources.admin` | op | `/growth reload` |
+
+## Messages
+
+Chat replies use the `[Growth]` prefix in green (`[Ріст]` in Ukrainian). The plugin sends nothing to the action bar, boss bar or titles, and follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions. `lang/en.yml` and `lang/uk.yml` hold the messages and the region, belt and plant names shown by `/growth`; pick one with `language` in `config.yml`. Region names are the map's proper names and stay English in the Ukrainian file until someone translates them. New keys are added to an existing file on startup and edited values are kept.
 
 ## API for other plugins
 
@@ -66,4 +78,4 @@ The rules and lookup are unit-tested. These Paper behaviors were not yet checked
 - whether the sapling stage step is silent, as the s / (2 − s) rate assumes, and whether the sapling is still in place at `StructureGrowEvent` (the plant is found from that block)
 - whether dispenser bone meal fires `BlockFertilizeEvent` (otherwise dispensers bypass the rule)
 
-Test on a scratch Paper server with a fresh world, not on a played world: plant at a native, a kindred and a foreign spot, raise `randomTickSpeed`, and count growth stages after a fixed time. `/nres here` shows the verdicts. Coordinates select the rule even on a flat test world.
+Test on a scratch Paper server with a fresh world, not on a played world: plant at a native, a kindred and a foreign spot, raise `randomTickSpeed`, and count growth stages after a fixed time. `/growth` shows the verdicts. Coordinates select the rule even on a flat test world.
