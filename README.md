@@ -1,6 +1,6 @@
 # UCUCraft Natural Resources
 
-Paper plugin for regional crop and plant growth on the Sundered Sea. Each plant grows normally in its home regions. In a related climate it grows at a share of the usual rate, and in a foreign climate it does not grow. The design comes from the [living resources handoff](https://github.com/n1n1n1q/ucucraft-map/blob/main/LIVING_RESOURCES_HANDOFF.md).
+Paper plugin for regional crop and plant growth on the Sundered Sea. Each plant grows normally in its home regions. In a related climate it grows at a share of the usual rate, and in a foreign climate it does not grow. The design comes from the [living resources handoff](https://github.com/ucucraft/ucucraft-map/blob/main/LIVING_RESOURCES_HANDOFF.md).
 
 | Where the plant is | Growth |
 |---|---|
@@ -58,7 +58,7 @@ Oak is native only to Westwood and blocked outside the boreal to temperate belts
 
 ## Messages
 
-Chat replies use the `[Growth]` prefix in green (`[Ріст]` in Ukrainian). The plugin sends nothing to the action bar, boss bar or titles, and follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions. `lang/en.yml` and `lang/uk.yml` hold the messages and the region, belt and plant names shown by `/growth`; pick one with `language` in `config.yml`. Region names are the map's proper names and stay English in the Ukrainian file until someone translates them. New keys are added to an existing file on startup and edited values are kept.
+Chat replies use the `[Growth]` prefix in green (`[Ріст]` in Ukrainian). The plugin sends nothing to the action bar, boss bar or titles, and follows the [plugin conventions](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions. `lang/en.yml` and `lang/uk.yml` hold the messages and the region, belt and plant names shown by `/growth`; pick one with `language` in `config.yml`. Region names are the map's proper names and stay English in the Ukrainian file until someone translates them. New keys are added to an existing file on startup and edited values are kept.
 
 ## API for other plugins
 
