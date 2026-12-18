@@ -27,7 +27,7 @@ The tests check the handoff's known point (Heartland centre at X 312, Z −299 i
 
 ## Rebaking the raster
 
-Rebake whenever the world is regenerated with a worldgen version that moves regions, terrain or climate. The committed raster comes from **worldgen 0.9.6, third_mega**.
+Rebake whenever the world is regenerated with a worldgen version that moves regions, terrain or climate. The committed raster comes from **worldgen 0.9.7, third_mega**.
 
 ```sh
 JAVA=<java 25> tools/bake.sh <sundered-sea-26.4-X.jar> <a Fabric server dir with libraries/> [preset]

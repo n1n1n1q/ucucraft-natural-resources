@@ -48,7 +48,7 @@ class RulesTest {
     void heartlandCentreFromHandoff() {
         assertEquals(region("heartland"), raster.region(312, -299));
         assertEquals(Belt.TEMPERATE, raster.belt(312, -299));
-        assertEquals("0.9.6", raster.worldgenVersion());
+        assertEquals("0.9.7", raster.worldgenVersion());
         assertEquals("third_mega", raster.preset());
     }
 
